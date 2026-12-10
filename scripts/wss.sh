@@ -25,7 +25,10 @@ mkdir -p autobahn/reports/$CFG
 nim c -d:tls -d:release -o:examples/tls_server examples/server.nim
 examples/tls_server &
 
+# PYPY_GC_NURSERY caps wstest memory, see:
+# https://github.com/crossbario/autobahn-testsuite/issues/171
 docker run --rm \
+  -e PYPY_GC_NURSERY=4MB \
   -v ${REPO_DIR}/autobahn:/config \
   -v ${REPO_DIR}/autobahn/reports:/reports \
   --network=host \
