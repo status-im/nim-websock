@@ -8,7 +8,7 @@
    "createWirelog": true,
    "description": "Send 256K message followed by close then a ping",
    "droppedByMe": false,
-   "duration": 18,
+   "duration": 14,
    "expectation": "Case outcome depends on implementation defined close behavior. Message and close frame are sent back to back. If the close frame is processed before the text message write is complete (as can happen in asynchronous processing models) the close frame is processed first and the text message may not be received or may only be partially received.",
    "expected": {
       "NON-STRICT": [],
@@ -28,8 +28,8 @@
       "requireClean": true
    },
    "failedByMe": false,
-   "httpRequest": "GET /runCase?case=215&agent=websock-client HTTP/1.1\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nHost: 127.0.0.1:9001\r\nSec-Websocket-Extensions: permessage-deflate; client_max_window_bits=15\r\nCache-Control: no-cache\r\nSec-Websocket-Version: 13\r\nSec-Websocket-Key: ljVXpeB1iNX490z2bpENZA==\r\n\r\n",
-   "httpResponse": "HTTP/1.1 101 Switching Protocols\r\nServer: AutobahnTestSuite/25.10.1-0.10.9\r\nX-Powered-By: AutobahnPython/0.10.9\r\nUpgrade: WebSocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: QhjB2QAXXPAKKBgqVWSSPgPD2nw=\r\n\r\n",
+   "httpRequest": "GET /runCase?case=215&agent=websock-client HTTP/1.1\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nHost: 127.0.0.1:9001\r\nSec-Websocket-Extensions: permessage-deflate; client_max_window_bits=15\r\nCache-Control: no-cache\r\nSec-Websocket-Version: 13\r\nSec-Websocket-Key: h+Ld4lc+QGlKSwbrhkgFJw==\r\n\r\n",
+   "httpResponse": "HTTP/1.1 101 Switching Protocols\r\nServer: AutobahnTestSuite/25.10.1-0.10.9\r\nX-Powered-By: AutobahnPython/0.10.9\r\nUpgrade: WebSocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: qQ7RiUyFqT197Kdki4yhHwMpbBA=\r\n\r\n",
    "id": "7.1.6",
    "isServer": true,
    "localCloseCode": 1000,
@@ -57,11 +57,11 @@
    },
    "rxOctetStats": {
       "288": 1,
-      "6176": 1,
-      "29696": 2,
+      "16384": 1,
+      "49184": 1,
       "65536": 3
    },
-   "started": "2026-12-10T21:07:59.362Z",
+   "started": "2026-12-10T21:43:34.394Z",
    "trafficStats": null,
    "txFrameStats": {
       "1": 2,
@@ -192,42 +192,35 @@
          "RO",
          [
             65536,
-            "81ff0000000000040000f04b7a36b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec278 ..."
+            "81ff00000000000400008724aeefc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517 ..."
          ]
       ],
       [
          "RO",
          [
             65536,
-            "0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d ..."
-         ]
-      ],
-      [
-         "RO",
-         [
-            29696,
-            "4805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a ..."
+            "dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002 ..."
          ]
       ],
       [
          "RO",
          [
             65536,
-            "4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a23 ..."
+            "9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565 ..."
          ]
       ],
       [
          "RO",
          [
-            29696,
-            "3877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f ..."
+            16384,
+            "99c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c ..."
          ]
       ],
       [
          "RO",
          [
-            6176,
-            "105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec278 ..."
+            49184,
+            "9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565dd8bb002c487b517ecaef44099c9ed4c9cdcc565 ..."
          ]
       ],
       [
@@ -240,7 +233,7 @@
          true,
          0,
          true,
-         "f04b7a36"
+         "8724aeef"
       ],
       [
          "RF",
@@ -252,7 +245,7 @@
          true,
          0,
          true,
-         "b5660efd"
+         "4d367ef3"
       ]
    ]
 }

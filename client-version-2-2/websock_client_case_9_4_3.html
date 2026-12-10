@@ -202,7 +202,7 @@ pre.wirelog_tcp_closed_by_peer {color: #fff; margin: 0; background-color: #000; 
       <center><a href="https://autobahn-testsuite.readthedocs.io/" title="Autobahn WebSocket Testsuite"><img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report.png"          border="0" width="820" height="46" alt="Autobahn WebSocket Testsuite Report"></img></a></center>
       <center><a href="https://autobahn-testsuite.readthedocs.io/"           title="Autobahn WebSocket">          <img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report_autobahn.png" border="0" width="300" height="68" alt="Autobahn WebSocket">                 </img></a></center>
       <br/>
-      <p class="case case_ok">websock-client - <span style="font-size: 1.3em;"><b>Case 9.4.3</b></span> : Pass - <span style="font-size: 0.9em;"><b>27</b> ms @ 2026-12-10T21:08:00.971Z</a></p>
+      <p class="case case_ok">websock-client - <span style="font-size: 1.3em;"><b>Case 9.4.3</b></span> : Pass - <span style="font-size: 0.9em;"><b>49</b> ms @ 2026-12-10T21:43:36.855Z</a></p>
       <p class="case_text_block case_desc"><b>Case Description</b><br/><br/>Send fragmented binary message message with message payload of length 4 * 2**20 (4M). Sent out in fragments of 1k.</p>
       <p class="case_text_block case_expect"><b>Case Expectation</b><br/><br/>Receive echo'ed binary message (with payload as sent).</p>
 
@@ -221,13 +221,13 @@ Host: 127.0.0.1:9001
 Sec-Websocket-Extensions: permessage-deflate; client_max_window_bits=15
 Cache-Control: no-cache
 Sec-Websocket-Version: 13
-Sec-Websocket-Key: 9Z3Mac7Qg7s1CBeXl9mafQ==</pre>
+Sec-Websocket-Key: u0xyTrJWxX5Vr4sXj5G/LQ==</pre>
       <pre class="http_dump">HTTP/1.1 101 Switching Protocols
 Server: AutobahnTestSuite/25.10.1-0.10.9
 X-Powered-By: AutobahnPython/0.10.9
 Upgrade: WebSocket
 Connection: Upgrade
-Sec-WebSocket-Accept: z1RxXyD2FWcH+UW1kMf4p9HaCxU=</pre>
+Sec-WebSocket-Accept: o4F7NzdV2GStKpl5TyYVhj1TmIc=</pre>
       <br/><hr/>
       <h2>Closing Behavior</h2>
       <table>
@@ -251,21 +251,18 @@ Sec-WebSocket-Accept: z1RxXyD2FWcH+UW1kMf4p9HaCxU=</pre>
       <table>
          <tr class="stats_header"><td>Chop Size</td><td>Count</td><td>Octets</td></tr>
          <tr class="stats_row"><td>8</td><td>1</td><td>8</td></tr>
-         <tr class="stats_row"><td>14</td><td>1</td><td>14</td></tr>
-         <tr class="stats_row"><td>67</td><td>1</td><td>67</td></tr>
          <tr class="stats_row"><td>288</td><td>1</td><td>288</td></tr>
-         <tr class="stats_row"><td>6723</td><td>1</td><td>6723</td></tr>
-         <tr class="stats_row"><td>20480</td><td>2</td><td>40960</td></tr>
-         <tr class="stats_row"><td>21398</td><td>2</td><td>42796</td></tr>
-         <tr class="stats_row"><td>21504</td><td>1</td><td>21504</td></tr>
-         <tr class="stats_row"><td>32768</td><td>1</td><td>32768</td></tr>
-         <tr class="stats_row"><td>33951</td><td>1</td><td>33951</td></tr>
-         <tr class="stats_row"><td>44046</td><td>1</td><td>44046</td></tr>
-         <tr class="stats_row"><td>47616</td><td>1</td><td>47616</td></tr>
-         <tr class="stats_row"><td>57344</td><td>1</td><td>57344</td></tr>
-         <tr class="stats_row"><td>65483</td><td>1</td><td>65483</td></tr>
-         <tr class="stats_row"><td>65536</td><td>58</td><td>3801088</td></tr>
-         <tr class="stats_total"><td>Total</td><td>74</td><td>4194656</td></tr>
+         <tr class="stats_row"><td>27648</td><td>2</td><td>55296</td></tr>
+         <tr class="stats_row"><td>28192</td><td>2</td><td>56384</td></tr>
+         <tr class="stats_row"><td>32182</td><td>1</td><td>32182</td></tr>
+         <tr class="stats_row"><td>41998</td><td>1</td><td>41998</td></tr>
+         <tr class="stats_row"><td>43008</td><td>1</td><td>43008</td></tr>
+         <tr class="stats_row"><td>56214</td><td>9</td><td>505926</td></tr>
+         <tr class="stats_row"><td>56320</td><td>1</td><td>56320</td></tr>
+         <tr class="stats_row"><td>61334</td><td>1</td><td>61334</td></tr>
+         <tr class="stats_row"><td>65324</td><td>2</td><td>130648</td></tr>
+         <tr class="stats_row"><td>65536</td><td>49</td><td>3211264</td></tr>
+         <tr class="stats_total"><td>Total</td><td>71</td><td>4194656</td></tr>
       </table>
       <h3>Octets Transmitted by Chop Size</h3>
       <table>
@@ -303,8 +300,8 @@ Sec-WebSocket-Accept: z1RxXyD2FWcH+UW1kMf4p9HaCxU=</pre>
          <pre class="wirelog_tx_frame">003 TX FRAME : OPCODE=8, FIN=True, RSV=0, PAYLOAD-LEN=2, MASK=None, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               0x03e8</pre>
          <pre class="wirelog_tx_octets">004 TX OCTETS: 880203e8</pre>
-         <pre class="wirelog_rx_octets">005 RX OCTETS: 88820ff9f5590c11</pre>
-         <pre class="wirelog_rx_frame">006 RX FRAME : OPCODE=8, FIN=True, RSV=0, PAYLOAD-LEN=2, MASKED=True, MASK=3066663966353539</pre>
+         <pre class="wirelog_rx_octets">005 RX OCTETS: 8882f8b131b6fb59</pre>
+         <pre class="wirelog_rx_frame">006 RX FRAME : OPCODE=8, FIN=True, RSV=0, PAYLOAD-LEN=2, MASKED=True, MASK=6638623133316236</pre>
          <pre class="wirelog_rx_frame">               0x03e8</pre>
          <pre class="wirelog_tcp_closed_by_me">007 TCP DROPPED BY ME</pre>
       </div>

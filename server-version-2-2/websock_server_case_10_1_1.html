@@ -202,7 +202,7 @@ pre.wirelog_tcp_closed_by_peer {color: #fff; margin: 0; background-color: #000; 
       <center><a href="https://autobahn-testsuite.readthedocs.io/" title="Autobahn WebSocket Testsuite"><img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report.png"          border="0" width="820" height="46" alt="Autobahn WebSocket Testsuite Report"></img></a></center>
       <center><a href="https://autobahn-testsuite.readthedocs.io/"           title="Autobahn WebSocket">          <img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report_autobahn.png" border="0" width="300" height="68" alt="Autobahn WebSocket">                 </img></a></center>
       <br/>
-      <p class="case case_ok">websock server - <span style="font-size: 1.3em;"><b>Case 10.1.1</b></span> : Pass - <span style="font-size: 0.9em;"><b>4</b> ms @ 2026-12-10T21:10:37.754Z</a></p>
+      <p class="case case_ok">websock server - <span style="font-size: 1.3em;"><b>Case 10.1.1</b></span> : Pass - <span style="font-size: 0.9em;"><b>3</b> ms @ 2026-12-10T21:43:21.161Z</a></p>
       <p class="case_text_block case_desc"><b>Case Description</b><br/><br/>Send text message with payload of length 65536 auto-fragmented with <b>autoFragmentSize = 1300</b>.</p>
       <p class="case_text_block case_expect"><b>Case Expectation</b><br/><br/>Receive echo'ed text message (with payload as sent and transmitted frame counts as expected). Clean close with normal code.</p>
 
@@ -221,13 +221,13 @@ Upgrade: WebSocket
 Connection: Upgrade
 Pragma: no-cache
 Cache-Control: no-cache
-Sec-WebSocket-Key: OptUfPwpoAhg85J35ZlVog==
+Sec-WebSocket-Key: 42sMGy9Mq1p0QB0qxSpvJg==
 Sec-WebSocket-Version: 13</pre>
       <pre class="http_dump">HTTP/1.1 101 Switching Protocols
-Date: Thu, 10 Dec 2026 21:10:37 GMT
+Date: Thu, 10 Dec 2026 21:43:21 GMT
 Connection: Upgrade
 Upgrade: websocket
-Sec-Websocket-Accept: 33Oz1xIG6MbKbdTXSg9N4MRxoIg=</pre>
+Sec-Websocket-Accept: AtEM9eaiQol19IRrB+v4s9c8pN4=</pre>
       <br/><hr/>
       <h2>Closing Behavior</h2>
       <table>
@@ -284,220 +284,220 @@ Sec-Websocket-Accept: 33Oz1xIG6MbKbdTXSg9N4MRxoIg=</pre>
          <pre class="wirelog_tx_octets">000 TX OCTETS: 474554202f777320485454502f312e310d0a557365722d4167656e743a204175746f6261686e5465737453756974652f3235</pre>
          <pre class="wirelog_tx_octets">               2e31302e312d302e31302e390d0a ...</pre>
          <pre class="wirelog_rx_octets">001 RX OCTETS: 485454502f312e312031303120537769746368696e672050726f746f636f6c730d0a446174653a205468752c203130204465</pre>
-         <pre class="wirelog_rx_octets">               6320323032362032313a31303a33 ...</pre>
-         <pre class="wirelog_tx_frame">002 TX FRAME : OPCODE=1, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=106f8848, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_rx_octets">               6320323032362032313a34333a32 ...</pre>
+         <pre class="wirelog_tx_frame">002 TX FRAME : OPCODE=1, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=376614c1, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">003 TX OCTETS: 01fe0514106f88483a45a2623a45a2623a45a2623a45a2623a45a2623a45a2623a45a2623a45a2623a45a2623a45a2623a45</pre>
-         <pre class="wirelog_tx_octets">               a2623a45a2623a45a2623a45a262 ...</pre>
-         <pre class="wirelog_tx_frame">004 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d51612d6, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">003 TX OCTETS: 01fe0514376614c11d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c3eeb1d4c</pre>
+         <pre class="wirelog_tx_octets">               3eeb1d4c3eeb1d4c3eeb1d4c3eeb ...</pre>
+         <pre class="wirelog_tx_frame">004 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=42790f44, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">005 TX OCTETS: 00fe0514d51612d6ff3c38fcff3c38fcff3c38fcff3c38fcff3c38fcff3c38fcff3c38fcff3c38fcff3c38fcff3c38fcff3c</pre>
-         <pre class="wirelog_tx_octets">               38fcff3c38fcff3c38fcff3c38fc ...</pre>
-         <pre class="wirelog_tx_frame">006 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d4a24e6c, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">005 TX OCTETS: 00fe051442790f446853256e6853256e6853256e6853256e6853256e6853256e6853256e6853256e6853256e6853256e6853</pre>
+         <pre class="wirelog_tx_octets">               256e6853256e6853256e6853256e ...</pre>
+         <pre class="wirelog_tx_frame">006 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=072c03bf, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">007 TX OCTETS: 00fe0514d4a24e6cfe886446fe886446fe886446fe886446fe886446fe886446fe886446fe886446fe886446fe886446fe88</pre>
-         <pre class="wirelog_tx_octets">               6446fe886446fe886446fe886446 ...</pre>
-         <pre class="wirelog_tx_frame">008 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=33e8aaa9, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">007 TX OCTETS: 00fe0514072c03bf2d0629952d0629952d0629952d0629952d0629952d0629952d0629952d0629952d0629952d0629952d06</pre>
+         <pre class="wirelog_tx_octets">               29952d0629952d0629952d062995 ...</pre>
+         <pre class="wirelog_tx_frame">008 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b388af3e, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">009 TX OCTETS: 00fe051433e8aaa919c2808319c2808319c2808319c2808319c2808319c2808319c2808319c2808319c2808319c2808319c2</pre>
-         <pre class="wirelog_tx_octets">               808319c2808319c2808319c28083 ...</pre>
-         <pre class="wirelog_tx_frame">010 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=ba204463, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">009 TX OCTETS: 00fe0514b388af3e99a2851499a2851499a2851499a2851499a2851499a2851499a2851499a2851499a2851499a2851499a2</pre>
+         <pre class="wirelog_tx_octets">               851499a2851499a2851499a28514 ...</pre>
+         <pre class="wirelog_tx_frame">010 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d01a0091, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">011 TX OCTETS: 00fe0514ba204463900a6e49900a6e49900a6e49900a6e49900a6e49900a6e49900a6e49900a6e49900a6e49900a6e49900a</pre>
-         <pre class="wirelog_tx_octets">               6e49900a6e49900a6e49900a6e49 ...</pre>
-         <pre class="wirelog_tx_frame">012 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=8d731c39, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">011 TX OCTETS: 00fe0514d01a0091fa302abbfa302abbfa302abbfa302abbfa302abbfa302abbfa302abbfa302abbfa302abbfa302abbfa30</pre>
+         <pre class="wirelog_tx_octets">               2abbfa302abbfa302abbfa302abb ...</pre>
+         <pre class="wirelog_tx_frame">012 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=c3156239, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">013 TX OCTETS: 00fe05148d731c39a7593613a7593613a7593613a7593613a7593613a7593613a7593613a7593613a7593613a7593613a759</pre>
-         <pre class="wirelog_tx_octets">               3613a7593613a7593613a7593613 ...</pre>
-         <pre class="wirelog_tx_frame">014 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=fa39ac80, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">013 TX OCTETS: 00fe0514c3156239e93f4813e93f4813e93f4813e93f4813e93f4813e93f4813e93f4813e93f4813e93f4813e93f4813e93f</pre>
+         <pre class="wirelog_tx_octets">               4813e93f4813e93f4813e93f4813 ...</pre>
+         <pre class="wirelog_tx_frame">014 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=0397ffce, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">015 TX OCTETS: 00fe0514fa39ac80d01386aad01386aad01386aad01386aad01386aad01386aad01386aad01386aad01386aad01386aad013</pre>
-         <pre class="wirelog_tx_octets">               86aad01386aad01386aad01386aa ...</pre>
-         <pre class="wirelog_tx_frame">016 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=cf056d21, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">015 TX OCTETS: 00fe05140397ffce29bdd5e429bdd5e429bdd5e429bdd5e429bdd5e429bdd5e429bdd5e429bdd5e429bdd5e429bdd5e429bd</pre>
+         <pre class="wirelog_tx_octets">               d5e429bdd5e429bdd5e429bdd5e4 ...</pre>
+         <pre class="wirelog_tx_frame">016 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d55ddd62, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">017 TX OCTETS: 00fe0514cf056d21e52f470be52f470be52f470be52f470be52f470be52f470be52f470be52f470be52f470be52f470be52f</pre>
-         <pre class="wirelog_tx_octets">               470be52f470be52f470be52f470b ...</pre>
-         <pre class="wirelog_tx_frame">018 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d1492ed9, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">017 TX OCTETS: 00fe0514d55ddd62ff77f748ff77f748ff77f748ff77f748ff77f748ff77f748ff77f748ff77f748ff77f748ff77f748ff77</pre>
+         <pre class="wirelog_tx_octets">               f748ff77f748ff77f748ff77f748 ...</pre>
+         <pre class="wirelog_tx_frame">018 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b866b133, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">019 TX OCTETS: 00fe0514d1492ed9fb6304f3fb6304f3fb6304f3fb6304f3fb6304f3fb6304f3fb6304f3fb6304f3fb6304f3fb6304f3fb63</pre>
-         <pre class="wirelog_tx_octets">               04f3fb6304f3fb6304f3fb6304f3 ...</pre>
-         <pre class="wirelog_tx_frame">020 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=3b0bdda6, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">019 TX OCTETS: 00fe0514b866b133924c9b19924c9b19924c9b19924c9b19924c9b19924c9b19924c9b19924c9b19924c9b19924c9b19924c</pre>
+         <pre class="wirelog_tx_octets">               9b19924c9b19924c9b19924c9b19 ...</pre>
+         <pre class="wirelog_tx_frame">020 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=ca970a6d, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">021 TX OCTETS: 00fe05143b0bdda61121f78c1121f78c1121f78c1121f78c1121f78c1121f78c1121f78c1121f78c1121f78c1121f78c1121</pre>
-         <pre class="wirelog_tx_octets">               f78c1121f78c1121f78c1121f78c ...</pre>
-         <pre class="wirelog_tx_frame">022 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=8d881b20, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">021 TX OCTETS: 00fe0514ca970a6de0bd2047e0bd2047e0bd2047e0bd2047e0bd2047e0bd2047e0bd2047e0bd2047e0bd2047e0bd2047e0bd</pre>
+         <pre class="wirelog_tx_octets">               2047e0bd2047e0bd2047e0bd2047 ...</pre>
+         <pre class="wirelog_tx_frame">022 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d7afccc4, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">023 TX OCTETS: 00fe05148d881b20a7a2310aa7a2310aa7a2310aa7a2310aa7a2310aa7a2310aa7a2310aa7a2310aa7a2310aa7a2310aa7a2</pre>
-         <pre class="wirelog_tx_octets">               310aa7a2310aa7a2310aa7a2310a ...</pre>
-         <pre class="wirelog_tx_frame">024 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=a18c8087, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">023 TX OCTETS: 00fe0514d7afccc4fd85e6eefd85e6eefd85e6eefd85e6eefd85e6eefd85e6eefd85e6eefd85e6eefd85e6eefd85e6eefd85</pre>
+         <pre class="wirelog_tx_octets">               e6eefd85e6eefd85e6eefd85e6ee ...</pre>
+         <pre class="wirelog_tx_frame">024 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=01ef55d4, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">025 TX OCTETS: 00fe0514a18c80878ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6aaad8ba6</pre>
-         <pre class="wirelog_tx_octets">               aaad8ba6aaad8ba6aaad8ba6aaad ...</pre>
-         <pre class="wirelog_tx_frame">026 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=4587eb08, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">025 TX OCTETS: 00fe051401ef55d42bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc57ffe2bc5</pre>
+         <pre class="wirelog_tx_octets">               7ffe2bc57ffe2bc57ffe2bc57ffe ...</pre>
+         <pre class="wirelog_tx_frame">026 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=cf84fcf8, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">027 TX OCTETS: 00fe05144587eb086fadc1226fadc1226fadc1226fadc1226fadc1226fadc1226fadc1226fadc1226fadc1226fadc1226fad</pre>
-         <pre class="wirelog_tx_octets">               c1226fadc1226fadc1226fadc122 ...</pre>
-         <pre class="wirelog_tx_frame">028 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=2f3c446d, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">027 TX OCTETS: 00fe0514cf84fcf8e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5aed6d2e5ae</pre>
+         <pre class="wirelog_tx_octets">               d6d2e5aed6d2e5aed6d2e5aed6d2 ...</pre>
+         <pre class="wirelog_tx_frame">028 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=9d7aaae2, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">029 TX OCTETS: 00fe05142f3c446d05166e4705166e4705166e4705166e4705166e4705166e4705166e4705166e4705166e4705166e470516</pre>
-         <pre class="wirelog_tx_octets">               6e4705166e4705166e4705166e47 ...</pre>
-         <pre class="wirelog_tx_frame">030 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=df14fc4b, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">029 TX OCTETS: 00fe05149d7aaae2b75080c8b75080c8b75080c8b75080c8b75080c8b75080c8b75080c8b75080c8b75080c8b75080c8b750</pre>
+         <pre class="wirelog_tx_octets">               80c8b75080c8b75080c8b75080c8 ...</pre>
+         <pre class="wirelog_tx_frame">030 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=97846466, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">031 TX OCTETS: 00fe0514df14fc4bf53ed661f53ed661f53ed661f53ed661f53ed661f53ed661f53ed661f53ed661f53ed661f53ed661f53e</pre>
-         <pre class="wirelog_tx_octets">               d661f53ed661f53ed661f53ed661 ...</pre>
-         <pre class="wirelog_tx_frame">032 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=f4790c45, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">031 TX OCTETS: 00fe051497846466bdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae4e4cbdae</pre>
+         <pre class="wirelog_tx_octets">               4e4cbdae4e4cbdae4e4cbdae4e4c ...</pre>
+         <pre class="wirelog_tx_frame">032 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=6cc60a54, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">033 TX OCTETS: 00fe0514f4790c45de53266fde53266fde53266fde53266fde53266fde53266fde53266fde53266fde53266fde53266fde53</pre>
-         <pre class="wirelog_tx_octets">               266fde53266fde53266fde53266f ...</pre>
-         <pre class="wirelog_tx_frame">034 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=bca17731, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">033 TX OCTETS: 00fe05146cc60a5446ec207e46ec207e46ec207e46ec207e46ec207e46ec207e46ec207e46ec207e46ec207e46ec207e46ec</pre>
+         <pre class="wirelog_tx_octets">               207e46ec207e46ec207e46ec207e ...</pre>
+         <pre class="wirelog_tx_frame">034 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=6c5ae4eb, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">035 TX OCTETS: 00fe0514bca17731968b5d1b968b5d1b968b5d1b968b5d1b968b5d1b968b5d1b968b5d1b968b5d1b968b5d1b968b5d1b968b</pre>
-         <pre class="wirelog_tx_octets">               5d1b968b5d1b968b5d1b968b5d1b ...</pre>
-         <pre class="wirelog_tx_frame">036 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b5ee3f8b, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">035 TX OCTETS: 00fe05146c5ae4eb4670cec14670cec14670cec14670cec14670cec14670cec14670cec14670cec14670cec14670cec14670</pre>
+         <pre class="wirelog_tx_octets">               cec14670cec14670cec14670cec1 ...</pre>
+         <pre class="wirelog_tx_frame">036 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=f3e2d635, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">037 TX OCTETS: 00fe0514b5ee3f8b9fc415a19fc415a19fc415a19fc415a19fc415a19fc415a19fc415a19fc415a19fc415a19fc415a19fc4</pre>
-         <pre class="wirelog_tx_octets">               15a19fc415a19fc415a19fc415a1 ...</pre>
-         <pre class="wirelog_tx_frame">038 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=2f2e0752, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">037 TX OCTETS: 00fe0514f3e2d635d9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8fc1fd9c8</pre>
+         <pre class="wirelog_tx_octets">               fc1fd9c8fc1fd9c8fc1fd9c8fc1f ...</pre>
+         <pre class="wirelog_tx_frame">038 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=814af7c1, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">039 TX OCTETS: 00fe05142f2e075205042d7805042d7805042d7805042d7805042d7805042d7805042d7805042d7805042d7805042d780504</pre>
-         <pre class="wirelog_tx_octets">               2d7805042d7805042d7805042d78 ...</pre>
-         <pre class="wirelog_tx_frame">040 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=89b35b9d, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">039 TX OCTETS: 00fe0514814af7c1ab60ddebab60ddebab60ddebab60ddebab60ddebab60ddebab60ddebab60ddebab60ddebab60ddebab60</pre>
+         <pre class="wirelog_tx_octets">               ddebab60ddebab60ddebab60ddeb ...</pre>
+         <pre class="wirelog_tx_frame">040 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=df8ad848, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">041 TX OCTETS: 00fe051489b35b9da39971b7a39971b7a39971b7a39971b7a39971b7a39971b7a39971b7a39971b7a39971b7a39971b7a399</pre>
-         <pre class="wirelog_tx_octets">               71b7a39971b7a39971b7a39971b7 ...</pre>
-         <pre class="wirelog_tx_frame">042 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=2982b231, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">041 TX OCTETS: 00fe0514df8ad848f5a0f262f5a0f262f5a0f262f5a0f262f5a0f262f5a0f262f5a0f262f5a0f262f5a0f262f5a0f262f5a0</pre>
+         <pre class="wirelog_tx_octets">               f262f5a0f262f5a0f262f5a0f262 ...</pre>
+         <pre class="wirelog_tx_frame">042 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=bc506010, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">043 TX OCTETS: 00fe05142982b23103a8981b03a8981b03a8981b03a8981b03a8981b03a8981b03a8981b03a8981b03a8981b03a8981b03a8</pre>
-         <pre class="wirelog_tx_octets">               981b03a8981b03a8981b03a8981b ...</pre>
-         <pre class="wirelog_tx_frame">044 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=fceb2653, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">043 TX OCTETS: 00fe0514bc506010967a4a3a967a4a3a967a4a3a967a4a3a967a4a3a967a4a3a967a4a3a967a4a3a967a4a3a967a4a3a967a</pre>
+         <pre class="wirelog_tx_octets">               4a3a967a4a3a967a4a3a967a4a3a ...</pre>
+         <pre class="wirelog_tx_frame">044 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=6d1c1a60, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">045 TX OCTETS: 00fe0514fceb2653d6c10c79d6c10c79d6c10c79d6c10c79d6c10c79d6c10c79d6c10c79d6c10c79d6c10c79d6c10c79d6c1</pre>
-         <pre class="wirelog_tx_octets">               0c79d6c10c79d6c10c79d6c10c79 ...</pre>
-         <pre class="wirelog_tx_frame">046 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=54fee099, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">045 TX OCTETS: 00fe05146d1c1a604736304a4736304a4736304a4736304a4736304a4736304a4736304a4736304a4736304a4736304a4736</pre>
+         <pre class="wirelog_tx_octets">               304a4736304a4736304a4736304a ...</pre>
+         <pre class="wirelog_tx_frame">046 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=173b5329, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">047 TX OCTETS: 00fe051454fee0997ed4cab37ed4cab37ed4cab37ed4cab37ed4cab37ed4cab37ed4cab37ed4cab37ed4cab37ed4cab37ed4</pre>
-         <pre class="wirelog_tx_octets">               cab37ed4cab37ed4cab37ed4cab3 ...</pre>
-         <pre class="wirelog_tx_frame">048 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=0198e02b, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">047 TX OCTETS: 00fe0514173b53293d1179033d1179033d1179033d1179033d1179033d1179033d1179033d1179033d1179033d1179033d11</pre>
+         <pre class="wirelog_tx_octets">               79033d1179033d1179033d117903 ...</pre>
+         <pre class="wirelog_tx_frame">048 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=1864f5f2, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">049 TX OCTETS: 00fe05140198e02b2bb2ca012bb2ca012bb2ca012bb2ca012bb2ca012bb2ca012bb2ca012bb2ca012bb2ca012bb2ca012bb2</pre>
-         <pre class="wirelog_tx_octets">               ca012bb2ca012bb2ca012bb2ca01 ...</pre>
-         <pre class="wirelog_tx_frame">050 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=dee7608b, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">049 TX OCTETS: 00fe05141864f5f2324edfd8324edfd8324edfd8324edfd8324edfd8324edfd8324edfd8324edfd8324edfd8324edfd8324e</pre>
+         <pre class="wirelog_tx_octets">               dfd8324edfd8324edfd8324edfd8 ...</pre>
+         <pre class="wirelog_tx_frame">050 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=c47cf1f2, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">051 TX OCTETS: 00fe0514dee7608bf4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd4aa1f4cd</pre>
-         <pre class="wirelog_tx_octets">               4aa1f4cd4aa1f4cd4aa1f4cd4aa1 ...</pre>
-         <pre class="wirelog_tx_frame">052 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=bdc7ab42, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">051 TX OCTETS: 00fe0514c47cf1f2ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56dbd8ee56</pre>
+         <pre class="wirelog_tx_octets">               dbd8ee56dbd8ee56dbd8ee56dbd8 ...</pre>
+         <pre class="wirelog_tx_frame">052 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=efa7ee3b, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">053 TX OCTETS: 00fe0514bdc7ab4297ed816897ed816897ed816897ed816897ed816897ed816897ed816897ed816897ed816897ed816897ed</pre>
-         <pre class="wirelog_tx_octets">               816897ed816897ed816897ed8168 ...</pre>
-         <pre class="wirelog_tx_frame">054 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d09e5c97, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">053 TX OCTETS: 00fe0514efa7ee3bc58dc411c58dc411c58dc411c58dc411c58dc411c58dc411c58dc411c58dc411c58dc411c58dc411c58d</pre>
+         <pre class="wirelog_tx_octets">               c411c58dc411c58dc411c58dc411 ...</pre>
+         <pre class="wirelog_tx_frame">054 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=137c50a1, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">055 TX OCTETS: 00fe0514d09e5c97fab476bdfab476bdfab476bdfab476bdfab476bdfab476bdfab476bdfab476bdfab476bdfab476bdfab4</pre>
-         <pre class="wirelog_tx_octets">               76bdfab476bdfab476bdfab476bd ...</pre>
-         <pre class="wirelog_tx_frame">056 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=21b35467, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">055 TX OCTETS: 00fe0514137c50a139567a8b39567a8b39567a8b39567a8b39567a8b39567a8b39567a8b39567a8b39567a8b39567a8b3956</pre>
+         <pre class="wirelog_tx_octets">               7a8b39567a8b39567a8b39567a8b ...</pre>
+         <pre class="wirelog_tx_frame">056 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d7e9b287, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">057 TX OCTETS: 00fe051421b354670b997e4d0b997e4d0b997e4d0b997e4d0b997e4d0b997e4d0b997e4d0b997e4d0b997e4d0b997e4d0b99</pre>
-         <pre class="wirelog_tx_octets">               7e4d0b997e4d0b997e4d0b997e4d ...</pre>
-         <pre class="wirelog_tx_frame">058 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=c1c6f215, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">057 TX OCTETS: 00fe0514d7e9b287fdc398adfdc398adfdc398adfdc398adfdc398adfdc398adfdc398adfdc398adfdc398adfdc398adfdc3</pre>
+         <pre class="wirelog_tx_octets">               98adfdc398adfdc398adfdc398ad ...</pre>
+         <pre class="wirelog_tx_frame">058 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=bf2bd56f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">059 TX OCTETS: 00fe0514c1c6f215ebecd83febecd83febecd83febecd83febecd83febecd83febecd83febecd83febecd83febecd83febec</pre>
-         <pre class="wirelog_tx_octets">               d83febecd83febecd83febecd83f ...</pre>
-         <pre class="wirelog_tx_frame">060 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=285aa0ef, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">059 TX OCTETS: 00fe0514bf2bd56f9501ff459501ff459501ff459501ff459501ff459501ff459501ff459501ff459501ff459501ff459501</pre>
+         <pre class="wirelog_tx_octets">               ff459501ff459501ff459501ff45 ...</pre>
+         <pre class="wirelog_tx_frame">060 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b10f9d30, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">061 TX OCTETS: 00fe0514285aa0ef02708ac502708ac502708ac502708ac502708ac502708ac502708ac502708ac502708ac502708ac50270</pre>
-         <pre class="wirelog_tx_octets">               8ac502708ac502708ac502708ac5 ...</pre>
-         <pre class="wirelog_tx_frame">062 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=ef8cba30, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">061 TX OCTETS: 00fe0514b10f9d309b25b71a9b25b71a9b25b71a9b25b71a9b25b71a9b25b71a9b25b71a9b25b71a9b25b71a9b25b71a9b25</pre>
+         <pre class="wirelog_tx_octets">               b71a9b25b71a9b25b71a9b25b71a ...</pre>
+         <pre class="wirelog_tx_frame">062 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=639943d5, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">063 TX OCTETS: 00fe0514ef8cba30c5a6901ac5a6901ac5a6901ac5a6901ac5a6901ac5a6901ac5a6901ac5a6901ac5a6901ac5a6901ac5a6</pre>
-         <pre class="wirelog_tx_octets">               901ac5a6901ac5a6901ac5a6901a ...</pre>
-         <pre class="wirelog_tx_frame">064 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=9b791ce9, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">063 TX OCTETS: 00fe0514639943d549b369ff49b369ff49b369ff49b369ff49b369ff49b369ff49b369ff49b369ff49b369ff49b369ff49b3</pre>
+         <pre class="wirelog_tx_octets">               69ff49b369ff49b369ff49b369ff ...</pre>
+         <pre class="wirelog_tx_frame">064 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=fae3282d, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">065 TX OCTETS: 00fe05149b791ce9b15336c3b15336c3b15336c3b15336c3b15336c3b15336c3b15336c3b15336c3b15336c3b15336c3b153</pre>
-         <pre class="wirelog_tx_octets">               36c3b15336c3b15336c3b15336c3 ...</pre>
-         <pre class="wirelog_tx_frame">066 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b4597169, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">065 TX OCTETS: 00fe0514fae3282dd0c90207d0c90207d0c90207d0c90207d0c90207d0c90207d0c90207d0c90207d0c90207d0c90207d0c9</pre>
+         <pre class="wirelog_tx_octets">               0207d0c90207d0c90207d0c90207 ...</pre>
+         <pre class="wirelog_tx_frame">066 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=f3b77b43, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">067 TX OCTETS: 00fe0514b45971699e735b439e735b439e735b439e735b439e735b439e735b439e735b439e735b439e735b439e735b439e73</pre>
-         <pre class="wirelog_tx_octets">               5b439e735b439e735b439e735b43 ...</pre>
-         <pre class="wirelog_tx_frame">068 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=2c63e8b6, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">067 TX OCTETS: 00fe0514f3b77b43d99d5169d99d5169d99d5169d99d5169d99d5169d99d5169d99d5169d99d5169d99d5169d99d5169d99d</pre>
+         <pre class="wirelog_tx_octets">               5169d99d5169d99d5169d99d5169 ...</pre>
+         <pre class="wirelog_tx_frame">068 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=cde9cf77, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">069 TX OCTETS: 00fe05142c63e8b60649c29c0649c29c0649c29c0649c29c0649c29c0649c29c0649c29c0649c29c0649c29c0649c29c0649</pre>
-         <pre class="wirelog_tx_octets">               c29c0649c29c0649c29c0649c29c ...</pre>
-         <pre class="wirelog_tx_frame">070 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=f65bfe45, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">069 TX OCTETS: 00fe0514cde9cf77e7c3e55de7c3e55de7c3e55de7c3e55de7c3e55de7c3e55de7c3e55de7c3e55de7c3e55de7c3e55de7c3</pre>
+         <pre class="wirelog_tx_octets">               e55de7c3e55de7c3e55de7c3e55d ...</pre>
+         <pre class="wirelog_tx_frame">070 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=e64bf60f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">071 TX OCTETS: 00fe0514f65bfe45dc71d46fdc71d46fdc71d46fdc71d46fdc71d46fdc71d46fdc71d46fdc71d46fdc71d46fdc71d46fdc71</pre>
-         <pre class="wirelog_tx_octets">               d46fdc71d46fdc71d46fdc71d46f ...</pre>
-         <pre class="wirelog_tx_frame">072 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=bdefaa2f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">071 TX OCTETS: 00fe0514e64bf60fcc61dc25cc61dc25cc61dc25cc61dc25cc61dc25cc61dc25cc61dc25cc61dc25cc61dc25cc61dc25cc61</pre>
+         <pre class="wirelog_tx_octets">               dc25cc61dc25cc61dc25cc61dc25 ...</pre>
+         <pre class="wirelog_tx_frame">072 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=206a187a, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">073 TX OCTETS: 00fe0514bdefaa2f97c5800597c5800597c5800597c5800597c5800597c5800597c5800597c5800597c5800597c5800597c5</pre>
-         <pre class="wirelog_tx_octets">               800597c5800597c5800597c58005 ...</pre>
-         <pre class="wirelog_tx_frame">074 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=002f5599, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">073 TX OCTETS: 00fe0514206a187a0a4032500a4032500a4032500a4032500a4032500a4032500a4032500a4032500a4032500a4032500a40</pre>
+         <pre class="wirelog_tx_octets">               32500a4032500a4032500a403250 ...</pre>
+         <pre class="wirelog_tx_frame">074 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=cfb9f120, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">075 TX OCTETS: 00fe0514002f55992a057fb32a057fb32a057fb32a057fb32a057fb32a057fb32a057fb32a057fb32a057fb32a057fb32a05</pre>
-         <pre class="wirelog_tx_octets">               7fb32a057fb32a057fb32a057fb3 ...</pre>
-         <pre class="wirelog_tx_frame">076 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=dba3bb54, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">075 TX OCTETS: 00fe0514cfb9f120e593db0ae593db0ae593db0ae593db0ae593db0ae593db0ae593db0ae593db0ae593db0ae593db0ae593</pre>
+         <pre class="wirelog_tx_octets">               db0ae593db0ae593db0ae593db0a ...</pre>
+         <pre class="wirelog_tx_frame">076 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=ff479a43, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">077 TX OCTETS: 00fe0514dba3bb54f189917ef189917ef189917ef189917ef189917ef189917ef189917ef189917ef189917ef189917ef189</pre>
-         <pre class="wirelog_tx_octets">               917ef189917ef189917ef189917e ...</pre>
-         <pre class="wirelog_tx_frame">078 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b987aeeb, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">077 TX OCTETS: 00fe0514ff479a43d56db069d56db069d56db069d56db069d56db069d56db069d56db069d56db069d56db069d56db069d56d</pre>
+         <pre class="wirelog_tx_octets">               b069d56db069d56db069d56db069 ...</pre>
+         <pre class="wirelog_tx_frame">078 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=4b23aee8, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">079 TX OCTETS: 00fe0514b987aeeb93ad84c193ad84c193ad84c193ad84c193ad84c193ad84c193ad84c193ad84c193ad84c193ad84c193ad</pre>
-         <pre class="wirelog_tx_octets">               84c193ad84c193ad84c193ad84c1 ...</pre>
-         <pre class="wirelog_tx_frame">080 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=05b08c4f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">079 TX OCTETS: 00fe05144b23aee8610984c2610984c2610984c2610984c2610984c2610984c2610984c2610984c2610984c2610984c26109</pre>
+         <pre class="wirelog_tx_octets">               84c2610984c2610984c2610984c2 ...</pre>
+         <pre class="wirelog_tx_frame">080 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d2665d5f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">081 TX OCTETS: 00fe051405b08c4f2f9aa6652f9aa6652f9aa6652f9aa6652f9aa6652f9aa6652f9aa6652f9aa6652f9aa6652f9aa6652f9a</pre>
-         <pre class="wirelog_tx_octets">               a6652f9aa6652f9aa6652f9aa665 ...</pre>
-         <pre class="wirelog_tx_frame">082 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=d43b3b8f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">081 TX OCTETS: 00fe0514d2665d5ff84c7775f84c7775f84c7775f84c7775f84c7775f84c7775f84c7775f84c7775f84c7775f84c7775f84c</pre>
+         <pre class="wirelog_tx_octets">               7775f84c7775f84c7775f84c7775 ...</pre>
+         <pre class="wirelog_tx_frame">082 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=ff680e69, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">083 TX OCTETS: 00fe0514d43b3b8ffe1111a5fe1111a5fe1111a5fe1111a5fe1111a5fe1111a5fe1111a5fe1111a5fe1111a5fe1111a5fe11</pre>
-         <pre class="wirelog_tx_octets">               11a5fe1111a5fe1111a5fe1111a5 ...</pre>
-         <pre class="wirelog_tx_frame">084 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=2a2a2671, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">083 TX OCTETS: 00fe0514ff680e69d5422443d5422443d5422443d5422443d5422443d5422443d5422443d5422443d5422443d5422443d542</pre>
+         <pre class="wirelog_tx_octets">               2443d5422443d5422443d5422443 ...</pre>
+         <pre class="wirelog_tx_frame">084 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=c0ad3f01, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">085 TX OCTETS: 00fe05142a2a267100000c5b00000c5b00000c5b00000c5b00000c5b00000c5b00000c5b00000c5b00000c5b00000c5b0000</pre>
-         <pre class="wirelog_tx_octets">               0c5b00000c5b00000c5b00000c5b ...</pre>
-         <pre class="wirelog_tx_frame">086 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=2b560ee9, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">085 TX OCTETS: 00fe0514c0ad3f01ea87152bea87152bea87152bea87152bea87152bea87152bea87152bea87152bea87152bea87152bea87</pre>
+         <pre class="wirelog_tx_octets">               152bea87152bea87152bea87152b ...</pre>
+         <pre class="wirelog_tx_frame">086 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b9ec4349, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">087 TX OCTETS: 00fe05142b560ee9017c24c3017c24c3017c24c3017c24c3017c24c3017c24c3017c24c3017c24c3017c24c3017c24c3017c</pre>
-         <pre class="wirelog_tx_octets">               24c3017c24c3017c24c3017c24c3 ...</pre>
-         <pre class="wirelog_tx_frame">088 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=e0bed383, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">087 TX OCTETS: 00fe0514b9ec434993c6696393c6696393c6696393c6696393c6696393c6696393c6696393c6696393c6696393c6696393c6</pre>
+         <pre class="wirelog_tx_octets">               696393c6696393c6696393c66963 ...</pre>
+         <pre class="wirelog_tx_frame">088 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=1104bd82, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">089 TX OCTETS: 00fe0514e0bed383ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94f9a9ca94</pre>
-         <pre class="wirelog_tx_octets">               f9a9ca94f9a9ca94f9a9ca94f9a9 ...</pre>
-         <pre class="wirelog_tx_frame">090 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=70e3f2ac, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">089 TX OCTETS: 00fe05141104bd823b2e97a83b2e97a83b2e97a83b2e97a83b2e97a83b2e97a83b2e97a83b2e97a83b2e97a83b2e97a83b2e</pre>
+         <pre class="wirelog_tx_octets">               97a83b2e97a83b2e97a83b2e97a8 ...</pre>
+         <pre class="wirelog_tx_frame">090 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=5cab3f95, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">091 TX OCTETS: 00fe051470e3f2ac5ac9d8865ac9d8865ac9d8865ac9d8865ac9d8865ac9d8865ac9d8865ac9d8865ac9d8865ac9d8865ac9</pre>
-         <pre class="wirelog_tx_octets">               d8865ac9d8865ac9d8865ac9d886 ...</pre>
-         <pre class="wirelog_tx_frame">092 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=16a2a5cb, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">091 TX OCTETS: 00fe05145cab3f95768115bf768115bf768115bf768115bf768115bf768115bf768115bf768115bf768115bf768115bf7681</pre>
+         <pre class="wirelog_tx_octets">               15bf768115bf768115bf768115bf ...</pre>
+         <pre class="wirelog_tx_frame">092 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=03afc6a1, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">093 TX OCTETS: 00fe051416a2a5cb3c888fe13c888fe13c888fe13c888fe13c888fe13c888fe13c888fe13c888fe13c888fe13c888fe13c88</pre>
-         <pre class="wirelog_tx_octets">               8fe13c888fe13c888fe13c888fe1 ...</pre>
-         <pre class="wirelog_tx_frame">094 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=cec786a8, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">093 TX OCTETS: 00fe051403afc6a12985ec8b2985ec8b2985ec8b2985ec8b2985ec8b2985ec8b2985ec8b2985ec8b2985ec8b2985ec8b2985</pre>
+         <pre class="wirelog_tx_octets">               ec8b2985ec8b2985ec8b2985ec8b ...</pre>
+         <pre class="wirelog_tx_frame">094 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=4c53ae48, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">095 TX OCTETS: 00fe0514cec786a8e4edac82e4edac82e4edac82e4edac82e4edac82e4edac82e4edac82e4edac82e4edac82e4edac82e4ed</pre>
-         <pre class="wirelog_tx_octets">               ac82e4edac82e4edac82e4edac82 ...</pre>
-         <pre class="wirelog_tx_frame">096 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=f55e79ce, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">095 TX OCTETS: 00fe05144c53ae48667984626679846266798462667984626679846266798462667984626679846266798462667984626679</pre>
+         <pre class="wirelog_tx_octets">               8462667984626679846266798462 ...</pre>
+         <pre class="wirelog_tx_frame">096 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=df2ce7c7, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">097 TX OCTETS: 00fe0514f55e79cedf7453e4df7453e4df7453e4df7453e4df7453e4df7453e4df7453e4df7453e4df7453e4df7453e4df74</pre>
-         <pre class="wirelog_tx_octets">               53e4df7453e4df7453e4df7453e4 ...</pre>
-         <pre class="wirelog_tx_frame">098 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=b6675771, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">097 TX OCTETS: 00fe0514df2ce7c7f506cdedf506cdedf506cdedf506cdedf506cdedf506cdedf506cdedf506cdedf506cdedf506cdedf506</pre>
+         <pre class="wirelog_tx_octets">               cdedf506cdedf506cdedf506cded ...</pre>
+         <pre class="wirelog_tx_frame">098 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=cecbd960, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">099 TX OCTETS: 00fe0514b66757719c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d7d5b9c4d</pre>
-         <pre class="wirelog_tx_octets">               7d5b9c4d7d5b9c4d7d5b9c4d7d5b ...</pre>
-         <pre class="wirelog_tx_frame">100 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=946e18fb, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">099 TX OCTETS: 00fe0514cecbd960e4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1f34ae4e1</pre>
+         <pre class="wirelog_tx_octets">               f34ae4e1f34ae4e1f34ae4e1f34a ...</pre>
+         <pre class="wirelog_tx_frame">100 TX FRAME : OPCODE=0, FIN=False, RSV=0, PAYLOAD-LEN=1300, MASK=de515092, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">101 TX OCTETS: 00fe0514946e18fbbe4432d1be4432d1be4432d1be4432d1be4432d1be4432d1be4432d1be4432d1be4432d1be4432d1be44</pre>
-         <pre class="wirelog_tx_octets">               32d1be4432d1be4432d1be4432d1 ...</pre>
-         <pre class="wirelog_tx_frame">102 TX FRAME : OPCODE=0, FIN=True, RSV=0, PAYLOAD-LEN=536, MASK=bfb3f872, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_octets">101 TX OCTETS: 00fe0514de515092f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b7ab8f47b</pre>
+         <pre class="wirelog_tx_octets">               7ab8f47b7ab8f47b7ab8f47b7ab8 ...</pre>
+         <pre class="wirelog_tx_frame">102 TX FRAME : OPCODE=0, FIN=True, RSV=0, PAYLOAD-LEN=536, MASK=749b0529, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_octets">103 TX OCTETS: 80fe0218bfb3f8729599d2589599d2589599d2589599d2589599d2589599d2589599d2589599d2589599d2589599d2589599</pre>
-         <pre class="wirelog_tx_octets">               d2589599d2589599d2589599d258 ...</pre>
+         <pre class="wirelog_tx_octets">103 TX OCTETS: 80fe0218749b05295eb12f035eb12f035eb12f035eb12f035eb12f035eb12f035eb12f035eb12f035eb12f035eb12f035eb1</pre>
+         <pre class="wirelog_tx_octets">               2f035eb12f035eb12f035eb12f03 ...</pre>
          <pre class="wirelog_kill_after">104 FAIL CONNECTION AFTER 10.000000 sec</pre>
          <pre class="wirelog_rx_octets">105 RX OCTETS: 817f00000000000100002a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a</pre>
          <pre class="wirelog_rx_octets">               2a2a2a2a2a2a2a2a2a2a2a2a2a2a ...</pre>
          <pre class="wirelog_rx_octets">106 RX OCTETS: 2a2a2a2a2a2a2a2a2a2a</pre>
          <pre class="wirelog_rx_frame">107 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=65536, MASKED=False, MASK=None</pre>
          <pre class="wirelog_rx_frame">               **************************************************************** ...</pre>
-         <pre class="wirelog_tx_frame">108 TX FRAME : OPCODE=8, FIN=True, RSV=0, PAYLOAD-LEN=2, MASK=c6acc38e, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
+         <pre class="wirelog_tx_frame">108 TX FRAME : OPCODE=8, FIN=True, RSV=0, PAYLOAD-LEN=2, MASK=b978851f, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_frame">               0x03e8</pre>
-         <pre class="wirelog_tx_octets">109 TX OCTETS: 8882c6acc38ec544</pre>
+         <pre class="wirelog_tx_octets">109 TX OCTETS: 8882b978851fba90</pre>
          <pre class="wirelog_tcp_closed_by_peer">110 TCP DROPPED BY PEER</pre>
       </div>
       <br/><hr/>

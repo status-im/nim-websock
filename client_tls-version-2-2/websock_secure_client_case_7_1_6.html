@@ -202,7 +202,7 @@ pre.wirelog_tcp_closed_by_peer {color: #fff; margin: 0; background-color: #000; 
       <center><a href="https://autobahn-testsuite.readthedocs.io/" title="Autobahn WebSocket Testsuite"><img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report.png"          border="0" width="820" height="46" alt="Autobahn WebSocket Testsuite Report"></img></a></center>
       <center><a href="https://autobahn-testsuite.readthedocs.io/"           title="Autobahn WebSocket">          <img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report_autobahn.png" border="0" width="300" height="68" alt="Autobahn WebSocket">                 </img></a></center>
       <br/>
-      <p class="case case_info">websock-secure-client - <span style="font-size: 1.3em;"><b>Case 7.1.6</b></span> : Informational - <span style="font-size: 0.9em;"><b>32</b> ms @ 2026-12-10T21:09:32.932Z</a></p>
+      <p class="case case_info">websock-secure-client - <span style="font-size: 1.3em;"><b>Case 7.1.6</b></span> : Informational - <span style="font-size: 0.9em;"><b>11</b> ms @ 2026-12-10T21:43:09.138Z</a></p>
       <p class="case_text_block case_desc"><b>Case Description</b><br/><br/>Send 256K message followed by close then a ping</p>
       <p class="case_text_block case_expect"><b>Case Expectation</b><br/><br/>Case outcome depends on implementation defined close behavior. Message and close frame are sent back to back. If the close frame is processed before the text message write is complete (as can happen in asynchronous processing models) the close frame is processed first and the text message may not be received or may only be partially received.</p>
 
@@ -221,13 +221,13 @@ Host: 127.0.0.1:9002
 Sec-Websocket-Extensions: permessage-deflate; client_max_window_bits=15
 Cache-Control: no-cache
 Sec-Websocket-Version: 13
-Sec-Websocket-Key: Y60su9UBD5wC7NjNlNCi5g==</pre>
+Sec-Websocket-Key: z4WmL+zQHD8xlW4bVujD5w==</pre>
       <pre class="http_dump">HTTP/1.1 101 Switching Protocols
 Server: AutobahnTestSuite/25.10.1-0.10.9
 X-Powered-By: AutobahnPython/0.10.9
 Upgrade: WebSocket
 Connection: Upgrade
-Sec-WebSocket-Accept: HSKunNYzubUBtvhuYgwEfg8IF1o=</pre>
+Sec-WebSocket-Accept: 54Du2cgYrMJd/pXoGthofN5fkQA=</pre>
       <br/><hr/>
       <h2>Closing Behavior</h2>
       <table>
@@ -300,43 +300,43 @@ Sec-WebSocket-Accept: HSKunNYzubUBtvhuYgwEfg8IF1o=</pre>
          <pre class="wirelog_tx_frame">008 TX FRAME : OPCODE=9, FIN=True, RSV=0, PAYLOAD-LEN=0, MASK=None, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_octets">009 TX OCTETS: 8900</pre>
          <pre class="wirelog_kill_after">010 FAIL CONNECTION AFTER 1.000000 sec</pre>
-         <pre class="wirelog_rx_octets">011 RX OCTETS: 81ff0000000000040000a13ec5bee37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298</pre>
-         <pre class="wirelog_rx_octets">               cb56f78de37fb6da9618afd6930d ...</pre>
-         <pre class="wirelog_rx_octets">012 RX OCTETS: 87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78d</pre>
-         <pre class="wirelog_rx_octets">               e37fb6da9618afd6930d87ffd25a ...</pre>
-         <pre class="wirelog_rx_octets">013 RX OCTETS: f298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da</pre>
-         <pre class="wirelog_rx_octets">               9618afd6930d87ffd25af298cb56 ...</pre>
-         <pre class="wirelog_rx_octets">014 RX OCTETS: f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6</pre>
-         <pre class="wirelog_rx_octets">               930d87ffd25af298cb56f78de37f ...</pre>
-         <pre class="wirelog_rx_octets">015 RX OCTETS: b6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ff</pre>
-         <pre class="wirelog_rx_octets">               d25af298cb56f78de37fb6da9618 ...</pre>
-         <pre class="wirelog_rx_octets">016 RX OCTETS: afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298</pre>
-         <pre class="wirelog_rx_octets">               cb56f78de37fb6da9618afd6930d ...</pre>
-         <pre class="wirelog_rx_octets">017 RX OCTETS: 87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78d</pre>
-         <pre class="wirelog_rx_octets">               e37fb6da9618afd6930d87ffd25a ...</pre>
-         <pre class="wirelog_rx_octets">018 RX OCTETS: f298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da</pre>
-         <pre class="wirelog_rx_octets">               9618afd6930d87ffd25af298cb56 ...</pre>
-         <pre class="wirelog_rx_octets">019 RX OCTETS: f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6</pre>
-         <pre class="wirelog_rx_octets">               930d87ffd25af298cb56f78de37f ...</pre>
-         <pre class="wirelog_rx_octets">020 RX OCTETS: b6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ff</pre>
-         <pre class="wirelog_rx_octets">               d25af298cb56f78de37fb6da9618 ...</pre>
-         <pre class="wirelog_rx_octets">021 RX OCTETS: afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298</pre>
-         <pre class="wirelog_rx_octets">               cb56f78de37fb6da9618afd6930d ...</pre>
-         <pre class="wirelog_rx_octets">022 RX OCTETS: 87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78d</pre>
-         <pre class="wirelog_rx_octets">               e37fb6da9618afd6930d87ffd25a ...</pre>
-         <pre class="wirelog_rx_octets">023 RX OCTETS: f298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da</pre>
-         <pre class="wirelog_rx_octets">               9618afd6930d87ffd25af298cb56 ...</pre>
-         <pre class="wirelog_rx_octets">024 RX OCTETS: f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6</pre>
-         <pre class="wirelog_rx_octets">               930d87ffd25af298cb56f78de37f ...</pre>
-         <pre class="wirelog_rx_octets">025 RX OCTETS: b6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ff</pre>
-         <pre class="wirelog_rx_octets">               d25af298cb56f78de37fb6da9618 ...</pre>
-         <pre class="wirelog_rx_octets">026 RX OCTETS: afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298cb56f78de37fb6da9618afd6930d87ffd25af298</pre>
-         <pre class="wirelog_rx_octets">               cb56f78de37fb6da9618afd6930d ...</pre>
-         <pre class="wirelog_rx_octets">027 RX OCTETS: 87ffd25af298cb56f78de37fb6da</pre>
-         <pre class="wirelog_rx_frame">028 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=262144, MASKED=True, MASK=6131336563356265</pre>
+         <pre class="wirelog_rx_octets">011 RX OCTETS: 81ff000000000004000036183f1b74594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d</pre>
+         <pre class="wirelog_rx_octets">               5c700d2874594c7f013e5573042b ...</pre>
+         <pre class="wirelog_rx_octets">012 RX OCTETS: 7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d28</pre>
+         <pre class="wirelog_rx_octets">               74594c7f013e5573042b7d5a457c ...</pre>
+         <pre class="wirelog_rx_octets">013 RX OCTETS: 083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f</pre>
+         <pre class="wirelog_rx_octets">               013e5573042b7d5a457c083d5c70 ...</pre>
+         <pre class="wirelog_rx_octets">014 RX OCTETS: 0d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573</pre>
+         <pre class="wirelog_rx_octets">               042b7d5a457c083d5c700d287459 ...</pre>
+         <pre class="wirelog_rx_octets">015 RX OCTETS: 4c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a</pre>
+         <pre class="wirelog_rx_octets">               457c083d5c700d2874594c7f013e ...</pre>
+         <pre class="wirelog_rx_octets">016 RX OCTETS: 5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d</pre>
+         <pre class="wirelog_rx_octets">               5c700d2874594c7f013e5573042b ...</pre>
+         <pre class="wirelog_rx_octets">017 RX OCTETS: 7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d28</pre>
+         <pre class="wirelog_rx_octets">               74594c7f013e5573042b7d5a457c ...</pre>
+         <pre class="wirelog_rx_octets">018 RX OCTETS: 083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f</pre>
+         <pre class="wirelog_rx_octets">               013e5573042b7d5a457c083d5c70 ...</pre>
+         <pre class="wirelog_rx_octets">019 RX OCTETS: 0d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573</pre>
+         <pre class="wirelog_rx_octets">               042b7d5a457c083d5c700d287459 ...</pre>
+         <pre class="wirelog_rx_octets">020 RX OCTETS: 4c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a</pre>
+         <pre class="wirelog_rx_octets">               457c083d5c700d2874594c7f013e ...</pre>
+         <pre class="wirelog_rx_octets">021 RX OCTETS: 5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d</pre>
+         <pre class="wirelog_rx_octets">               5c700d2874594c7f013e5573042b ...</pre>
+         <pre class="wirelog_rx_octets">022 RX OCTETS: 7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d28</pre>
+         <pre class="wirelog_rx_octets">               74594c7f013e5573042b7d5a457c ...</pre>
+         <pre class="wirelog_rx_octets">023 RX OCTETS: 083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f</pre>
+         <pre class="wirelog_rx_octets">               013e5573042b7d5a457c083d5c70 ...</pre>
+         <pre class="wirelog_rx_octets">024 RX OCTETS: 0d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573</pre>
+         <pre class="wirelog_rx_octets">               042b7d5a457c083d5c700d287459 ...</pre>
+         <pre class="wirelog_rx_octets">025 RX OCTETS: 4c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a</pre>
+         <pre class="wirelog_rx_octets">               457c083d5c700d2874594c7f013e ...</pre>
+         <pre class="wirelog_rx_octets">026 RX OCTETS: 5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d5c700d2874594c7f013e5573042b7d5a457c083d</pre>
+         <pre class="wirelog_rx_octets">               5c700d2874594c7f013e5573042b ...</pre>
+         <pre class="wirelog_rx_octets">027 RX OCTETS: 7d5a457c083d5c700d2874594c7f</pre>
+         <pre class="wirelog_rx_frame">028 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=262144, MASKED=True, MASK=3336313833663162</pre>
          <pre class="wirelog_rx_frame">               BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd ...</pre>
-         <pre class="wirelog_rx_octets">029 RX OCTETS: 818c5ab908c212dc64ae35995fad28d56ce3</pre>
-         <pre class="wirelog_rx_frame">030 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=12, MASKED=True, MASK=3561623930386332</pre>
+         <pre class="wirelog_rx_octets">029 RX OCTETS: 818cc6a438c98ec154a5a9846fa6b4c85ce8</pre>
+         <pre class="wirelog_rx_frame">030 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=12, MASKED=True, MASK=6336613433386339</pre>
          <pre class="wirelog_rx_frame">               Hello World!</pre>
          <pre class="wirelog_tcp_closed_by_peer">031 TCP DROPPED BY PEER</pre>
       </div>
