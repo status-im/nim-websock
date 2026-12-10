@@ -10,7 +10,7 @@
 mode = ScriptMode.Verbose
 
 packageName   = "websock"
-version       = "0.5.1"
+version       = "0.5.0"
 author        = "Status Research & Development GmbH"
 description   = "WS protocol implementation"
 license       = "MIT"
