@@ -22,7 +22,10 @@ CFG="client"
 REPORT_DIR="autobahn/reports/$CFG-$NIM_VERSION"
 mkdir -p autobahn/reports/$CFG
 
+# PYPY_GC_NURSERY caps wstest memory, see:
+# https://github.com/crossbario/autobahn-testsuite/issues/171
 docker run -d --rm \
+  -e PYPY_GC_NURSERY=4MB \
   -v ${REPO_DIR}/autobahn:/config \
   -v ${REPO_DIR}/autobahn/reports:/reports \
   --network=host \
