@@ -202,7 +202,7 @@ pre.wirelog_tcp_closed_by_peer {color: #fff; margin: 0; background-color: #000; 
       <center><a href="https://autobahn-testsuite.readthedocs.io/" title="Autobahn WebSocket Testsuite"><img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report.png"          border="0" width="820" height="46" alt="Autobahn WebSocket Testsuite Report"></img></a></center>
       <center><a href="https://autobahn-testsuite.readthedocs.io/"           title="Autobahn WebSocket">          <img src="https://autobahn-testsuite.readthedocs.io/en/latest/_static/img/ws_protocol_test_report_autobahn.png" border="0" width="300" height="68" alt="Autobahn WebSocket">                 </img></a></center>
       <br/>
-      <p class="case case_info">websock-client - <span style="font-size: 1.3em;"><b>Case 7.1.6</b></span> : Informational - <span style="font-size: 0.9em;"><b>13</b> ms @ 2026-11-26T11:27:07.774Z</a></p>
+      <p class="case case_info">websock-client - <span style="font-size: 1.3em;"><b>Case 7.1.6</b></span> : Informational - <span style="font-size: 0.9em;"><b>18</b> ms @ 2026-12-10T21:07:59.362Z</a></p>
       <p class="case_text_block case_desc"><b>Case Description</b><br/><br/>Send 256K message followed by close then a ping</p>
       <p class="case_text_block case_expect"><b>Case Expectation</b><br/><br/>Case outcome depends on implementation defined close behavior. Message and close frame are sent back to back. If the close frame is processed before the text message write is complete (as can happen in asynchronous processing models) the close frame is processed first and the text message may not be received or may only be partially received.</p>
 
@@ -221,13 +221,13 @@ Host: 127.0.0.1:9001
 Sec-Websocket-Extensions: permessage-deflate; client_max_window_bits=15
 Cache-Control: no-cache
 Sec-Websocket-Version: 13
-Sec-Websocket-Key: CC6aFSZuQ4C19tRHc0OeCA==</pre>
+Sec-Websocket-Key: ljVXpeB1iNX490z2bpENZA==</pre>
       <pre class="http_dump">HTTP/1.1 101 Switching Protocols
 Server: AutobahnTestSuite/25.10.1-0.10.9
 X-Powered-By: AutobahnPython/0.10.9
 Upgrade: WebSocket
 Connection: Upgrade
-Sec-WebSocket-Accept: wQI36mA3Xyq2RR+P86PHAlzzTT4=</pre>
+Sec-WebSocket-Accept: QhjB2QAXXPAKKBgqVWSSPgPD2nw=</pre>
       <br/><hr/>
       <h2>Closing Behavior</h2>
       <table>
@@ -251,10 +251,10 @@ Sec-WebSocket-Accept: wQI36mA3Xyq2RR+P86PHAlzzTT4=</pre>
       <table>
          <tr class="stats_header"><td>Chop Size</td><td>Count</td><td>Octets</td></tr>
          <tr class="stats_row"><td>288</td><td>1</td><td>288</td></tr>
-         <tr class="stats_row"><td>14336</td><td>1</td><td>14336</td></tr>
-         <tr class="stats_row"><td>51232</td><td>1</td><td>51232</td></tr>
+         <tr class="stats_row"><td>6176</td><td>1</td><td>6176</td></tr>
+         <tr class="stats_row"><td>29696</td><td>2</td><td>59392</td></tr>
          <tr class="stats_row"><td>65536</td><td>3</td><td>196608</td></tr>
-         <tr class="stats_total"><td>Total</td><td>6</td><td>262464</td></tr>
+         <tr class="stats_total"><td>Total</td><td>7</td><td>262464</td></tr>
       </table>
       <h3>Octets Transmitted by Chop Size</h3>
       <table>
@@ -300,21 +300,23 @@ Sec-WebSocket-Accept: wQI36mA3Xyq2RR+P86PHAlzzTT4=</pre>
          <pre class="wirelog_tx_frame">008 TX FRAME : OPCODE=9, FIN=True, RSV=0, PAYLOAD-LEN=0, MASK=None, PAYLOAD-REPEAT-LEN=None, CHOPSIZE=None, SYNC=False</pre>
          <pre class="wirelog_tx_octets">009 TX OCTETS: 8900</pre>
          <pre class="wirelog_kill_after">010 FAIL CONNECTION AFTER 1.000000 sec</pre>
-         <pre class="wirelog_rx_octets">011 RX OCTETS: 81ff00000000000400008b05ed1cc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774b936af5df861da3a</pre>
-         <pre class="wirelog_rx_octets">               e16ddf2fc9449e78bc238774b936 ...</pre>
-         <pre class="wirelog_rx_octets">012 RX OCTETS: 9e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774b936af5d</pre>
-         <pre class="wirelog_rx_octets">               f861da3ae16ddf2fc9449e78bc23 ...</pre>
-         <pre class="wirelog_rx_octets">013 RX OCTETS: df2fc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774</pre>
-         <pre class="wirelog_rx_octets">               b936af5df861da3ae16ddf2fc944 ...</pre>
-         <pre class="wirelog_rx_octets">014 RX OCTETS: da3ae16ddf2fc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78</pre>
-         <pre class="wirelog_rx_octets">               bc238774b936af5df861da3ae16d ...</pre>
-         <pre class="wirelog_rx_octets">015 RX OCTETS: af5df861da3ae16ddf2fc9449e78bc238774b936af5df861da3ae16ddf2fc9449e78bc238774b936af5df861da3ae16ddf2f</pre>
-         <pre class="wirelog_rx_octets">               c9449e78bc238774b936af5df861 ...</pre>
-         <pre class="wirelog_rx_frame">016 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=262144, MASKED=True, MASK=3862303565643163</pre>
+         <pre class="wirelog_rx_octets">011 RX OCTETS: 81ff0000000000040000f04b7a36b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d10</pre>
+         <pre class="wirelog_rx_octets">               9a234805b20a0952c76d105ec278 ...</pre>
+         <pre class="wirelog_rx_octets">012 RX OCTETS: 0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877</pre>
+         <pre class="wirelog_rx_octets">               832f4d109a234805b20a0952c76d ...</pre>
+         <pre class="wirelog_rx_octets">013 RX OCTETS: 4805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105e</pre>
+         <pre class="wirelog_rx_octets">               c2783877832f4d109a234805b20a ...</pre>
+         <pre class="wirelog_rx_octets">014 RX OCTETS: 4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952</pre>
+         <pre class="wirelog_rx_octets">               c76d105ec2783877832f4d109a23 ...</pre>
+         <pre class="wirelog_rx_octets">015 RX OCTETS: 3877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805</pre>
+         <pre class="wirelog_rx_octets">               b20a0952c76d105ec2783877832f ...</pre>
+         <pre class="wirelog_rx_octets">016 RX OCTETS: 105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d109a234805b20a0952c76d105ec2783877832f4d10</pre>
+         <pre class="wirelog_rx_octets">               9a234805b20a0952c76d105ec278 ...</pre>
+         <pre class="wirelog_rx_frame">017 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=262144, MASKED=True, MASK=6630346237613336</pre>
          <pre class="wirelog_rx_frame">               BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd7&jh23BAsd ...</pre>
-         <pre class="wirelog_rx_frame">017 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=12, MASKED=True, MASK=6265633631346162</pre>
+         <pre class="wirelog_rx_frame">018 RX FRAME : OPCODE=1, FIN=True, RSV=0, PAYLOAD-LEN=12, MASKED=True, MASK=6235363630656664</pre>
          <pre class="wirelog_rx_frame">               Hello World!</pre>
-         <pre class="wirelog_tcp_closed_by_peer">018 TCP DROPPED BY PEER</pre>
+         <pre class="wirelog_tcp_closed_by_peer">019 TCP DROPPED BY PEER</pre>
       </div>
       <br/><hr/>
    </body>
