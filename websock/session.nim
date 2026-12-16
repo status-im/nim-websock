@@ -17,6 +17,8 @@ import
   stew/endians2,
   ./[frame, types, utf8dfa, http]
 
+export chronicles
+
 logScope:
   topics = "websock ws-session"
 

@@ -11,7 +11,6 @@ import
   std/[random, sequtils, strutils],
   httputils,
   chronos/unittest2/asynctests,
-  chronicles,
   stew/byteutils,
   ../websock/websock
 

@@ -10,7 +10,6 @@
 import
   stew/base64,
   chronos,
-  chronicles,
   results,
   ../../websock/[frame, types]
 

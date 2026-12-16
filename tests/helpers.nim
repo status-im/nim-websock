@@ -14,7 +14,6 @@ import
   chronos,
   chronos/streams/tlsstream,
   httputils,
-  chronicles,
   ../websock/websock
 import ./keys
 
