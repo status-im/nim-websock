@@ -11,7 +11,6 @@ import
   std/[strutils],
   stew/byteutils,
   chronos/unittest2/asynctests,
-  chronicles,
   ../websock/[websock, utf8dfa]
 
 suite "UTF-8 DFA validator":

@@ -11,6 +11,8 @@
 
 import chronos, chronicles, httputils, ./common
 
+export chronicles
+
 when isLogFormatUsed(json):
   import json_serialization/std/net as jsnet
   export jsnet

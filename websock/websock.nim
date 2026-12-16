@@ -19,7 +19,7 @@ import
   ./[frame, session, types, http],
   ./extensions/extutils
 
-export session, frame, types, http, httptable
+export session, frame, types, http, httptable, chronicles
 
 logScope:
   topics = "websock ws-server"

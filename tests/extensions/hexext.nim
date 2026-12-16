@@ -7,7 +7,7 @@
 ## This file may not be copied, modified, or distributed except according to
 ## those terms.
 
-import results, stew/byteutils, chronos, chronicles, ../../websock/[frame, types]
+import results, stew/byteutils, chronos, ../../websock/[frame, types]
 
 type
   HexExt = ref object of Ext

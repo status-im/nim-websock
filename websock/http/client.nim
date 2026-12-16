@@ -11,6 +11,8 @@
 
 import std/[uri, strutils], chronos, chronicles, httputils, stew/byteutils, ./common
 
+export chronicles
+
 logScope:
   topics = "websock http-client"
 

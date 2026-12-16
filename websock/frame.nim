@@ -16,6 +16,8 @@ import
   stew/[byteutils, endians2, objects],
   ./types
 
+export chronicles
+
 logScope:
   topics = "websock ws-frame"
 
